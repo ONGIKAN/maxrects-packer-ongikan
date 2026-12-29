@@ -430,4 +430,42 @@ export class MaxRectsPacker<T extends IRectangleInput = IRectangleInput> {
         }
         return allRects;
     }
+
+    /**
+     * Number of rectangles placed across all bins.
+     */
+    get count(): number {
+        let total = 0;
+        for (let bin of this.bins) total += bin.rects.length;
+        return total;
+    }
+
+    /**
+     * Summed placed area: each rectangle contributes its own `width * height`.
+     */
+    public occupiedArea(): number {
+        let area = 0;
+        for (let bin of this.bins) {
+            for (let rect of bin.rects) area += rect.width * rect.height;
+        }
+        return area;
+    }
+
+    /**
+     * Summed bin capacity area: each bin contributes its `maxWidth * maxHeight`.
+     */
+    public binArea(): number {
+        let area = 0;
+        for (let bin of this.bins) area += bin.maxWidth * bin.maxHeight;
+        return area;
+    }
+
+    /**
+     * Atlas utilization: occupied area divided by bin capacity area, in the range 0..1.
+     * Returns 0 when the packer is empty (no bin capacity to divide by).
+     */
+    public utilization(): number {
+        const capacity = this.binArea();
+        return capacity > 0 ? this.occupiedArea() / capacity : 0;
+    }
 }

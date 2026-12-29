@@ -1,0 +1,19 @@
+NOTICE
+======
+
+This repository is a fork of the upstream project:
+
+  Upstream repository : https://github.com/soimy/maxrects-packer
+  Upstream baseline   : 86046856faaca67532c1841e2e8ce8c2017ffdbd (3.0.0)
+  Upstream license    : MIT (see LICENSE, unchanged byte-for-byte from upstream)
+
+Modifications in this fork (ONGIKAN):
+  - Added read-only atlas metrics to MaxRectsPacker:
+      * `get count` — total number of placed rectangles across all bins.
+      * `occupiedArea()` — summed area (width*height) of all placed rectangles.
+      * `binArea()` — summed capacity area (maxWidth*maxHeight) across all bins.
+      * `utilization()` — occupied area / bin area (0..1); 0 when the packer is empty.
+  - Added a test spec covering these metrics.
+
+All packing, placement and save/load behavior follows the upstream implementation.
+Contributions to this fork are licensed under the same MIT license as upstream.
